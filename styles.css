@@ -263,7 +263,10 @@ html.menu-open { overflow: hidden; }
 .h-on .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; padding: 0; display: flex; align-items: center; }
 .h-on .p-track { display: flex; width: max-content; gap: clamp(24px, 3vw, 56px); align-items: stretch; will-change: transform; }
 .h-on .p-intro { width: clamp(220px, 20vw, 340px); justify-content: flex-end; padding-bottom: 8px; flex-shrink: 0; }
-.h-on .card { width: min(26vw, 50vh, 460px); flex-shrink: 0; }
+.h-on .card { --cw: min(clamp(340px, 28vw, 460px), 68vh); width: var(--cw); max-height: calc(100vh - 96px); flex-shrink: 0; }
+/* long card text: on short screens the artwork gives up height (the svg crops) so the text stays on screen */
+.h-on .card > * { flex-shrink: 0; }
+.h-on .card-art { aspect-ratio: auto; height: calc(var(--cw) * .625); min-height: 64px; flex-shrink: 1; }
 .h-on .p-progress { display: block; position: absolute; left: var(--pad); right: var(--pad); bottom: 30px; height: 1px; background: var(--line); }
 .p-progress span { display: block; height: 100%; background: var(--fg); transform-origin: 0 50%; transform: scaleX(0); }
 
