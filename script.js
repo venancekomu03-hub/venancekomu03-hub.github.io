@@ -103,7 +103,29 @@
     return g;
   };
 
+  // the engine's committed slippage table (Market-Liquidity-Risk-Engine/data/slippage.csv): buy size, slippage %, fill %
+  const SLIP = [[100, 0.17, 100], [500, 1.04, 100], [1000, 1.48, 100], [2500, 1.94, 100], [5000, 2.21, 100], [10000, 2.53, 100], [20000, 2.86, 80.6]];
+
   const ART = {
+    // Slippage against order size from the engine's output: bigger buys walk further up the ask side.
+    slip() {
+      const X = (q) => 62 + ((Math.log10(q) - 2) / (Math.log10(20000) - 2)) * 290;
+      const Y = (pc) => 186 - (pc / 3) * 124;
+      const pts = SLIP.map(([q, pc]) => [X(q), Y(pc)]);
+      const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
+      const [lx, ly] = pts[pts.length - 1];
+      return svg('art-slip', `
+        ${gridLines()}
+        ${[0, 1, 2, 3].map((v) => `<line x1="62" y1="${Y(v)}" x2="352" y2="${Y(v)}" stroke="#ededea" stroke-opacity="${v ? 0.1 : 0.35}"/><text class="t" x="54" y="${Y(v) + 4}" text-anchor="end">${v}%</text>`).join('')}
+        ${[[100, '100'], [1000, '1k'], [10000, '10k'], [20000, '20k']].map(([q, l]) => `<text class="t" x="${X(q)}" y="202" text-anchor="middle">${l}</text>`).join('')}
+        <path d="${d}L${lx.toFixed(1)} 186L62 186Z" fill="#6c3bff" fill-opacity=".22"/>
+        <path class="vio-ln draw" pathLength="1" d="${d}" stroke-width="2"/>
+        ${pts.map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i === pts.length - 1 ? 4.5 : 3}" fill="${i === pts.length - 1 ? '#6c3bff' : '#0d0d0f'}" stroke="#b6a1ff" stroke-width="1.5"/>`).join('')}
+        <text class="hi" x="${lx - 6}" y="${ly + 72}" text-anchor="end">20k buy: 2.86% slippage</text>
+        <text class="t" x="${lx - 6}" y="${ly + 88}" text-anchor="end">only 80.6% filled</text>
+        <text class="t" x="62" y="48">Slippage vs. buy size (shares, log scale) · engine output</text>`);
+    },
+
     // Circuit board whose components get boxed as they are detected.
     pcb() {
       const boxes = [[84, 74, 80, 64, 'IC'], [185, 65, 26, 26, 'CAP'], [294, 52, 60, 32, 'CONN'], [228, 108, 64, 56, 'IC'], [318, 164, 24, 24, 'CAP']];
@@ -308,6 +330,7 @@
   }
 
   // counters
+  const fmtNum = (v, dec) => (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US'));
   const cio = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
     cio.unobserve(e.target);
@@ -319,14 +342,14 @@
     const step = (now) => {
       const p = clamp((now - t0) / 1700, 0, 1);
       const eased = p === 1 ? 1 : 1 - 2 ** (-10 * p);
-      el.textContent = (from + (to - from) * eased).toFixed(dec);
+      el.textContent = fmtNum(from + (to - from) * eased, dec);
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }), { threshold: 0.6 });
   if (!reduce) {
     $$('[data-count]').forEach((el) => {
-      el.textContent = (+(el.dataset.from || 0)).toFixed(+(el.dataset.decimals || 0));
+      el.textContent = fmtNum(+(el.dataset.from || 0), +(el.dataset.decimals || 0));
       cio.observe(el);
     });
   }
@@ -379,13 +402,35 @@
   clock();
   setInterval(clock, 15000);
 
-  /* ---------- hero: signal traces ---------- */
+  /* ---------- hero: Monte Carlo price paths ---------- */
+  // 64 geometric-Brownian-motion paths (sigma 20%, one-year horizon) draw in from the left, with the
+  // 5th-95th percentile band and the median. Hovering reads off the distribution at that point in time.
   const hero = $('.hero');
   const canvas = $('.hero-canvas');
+  const readout = $('.hero-readout');
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext('2d');
-    let w = 0, h = 0, t = 0, running = false, visible = true;
-    const m = { x: 0, y: 0, tx: 0, ty: 0, active: false };
+    const N = 64, STEPS = 120, SIGMA = 0.2, DRAW = 2600, HOLD = 6500, FADE = 700;
+    const idle = readout ? readout.textContent : '';
+    let w = 0, h = 0, paths = [], band = [], born = 0, seed = 7, running = false, visible = true, hx = -1;
+    const gauss = (rnd) => { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); };
+    const simulate = () => {
+      const rnd = seeded(seed++);
+      const dt = 1 / STEPS;
+      paths = Array.from({ length: N }, () => {
+        const p = new Float32Array(STEPS + 1);
+        for (let k = 1; k <= STEPS; k++) p[k] = p[k - 1] - 0.5 * SIGMA * SIGMA * dt + SIGMA * Math.sqrt(dt) * gauss(rnd);
+        return p;
+      });
+      band = Array.from({ length: STEPS + 1 }, (_, k) => {
+        const col = paths.map((p) => p[k]).sort((a, b) => a - b);
+        return [col[Math.floor(0.05 * (N - 1))], col[Math.round(0.5 * (N - 1))], col[Math.ceil(0.95 * (N - 1))]];
+      });
+      born = performance.now();
+    };
+    const X = (k) => (k / STEPS) * w;
+    const Y = (v) => h * 0.37 - v * h * 0.6;
+    const pct = (v) => `${v >= 0 ? '+' : '−'}${Math.abs((Math.exp(v) - 1) * 100).toFixed(1)}%`;
     const size = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       w = canvas.clientWidth;
@@ -393,61 +438,68 @@
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!m.x) { m.x = m.tx = w * 0.62; m.y = m.ty = h * 0.4; }
     };
-    const draw = () => {
+    const draw = (now) => {
       ctx.clearRect(0, 0, w, h);
-      if (!m.active) {
-        m.tx = w * (0.55 + 0.3 * Math.sin(t * 0.21));
-        m.ty = h * (0.42 + 0.22 * Math.sin(t * 0.33 + 1));
-      }
-      m.x = lerp(m.x, m.tx, 0.07);
-      m.y = lerp(m.y, m.ty, 0.07);
-      const lines = Math.max(14, Math.round(h / 24));
-      const gap = h / (lines + 1);
-      const R = Math.min(170, h * 0.22);
-      for (let i = 1; i <= lines; i++) {
-        const y0 = i * gap;
-        const dy = y0 - m.y;
-        const vy = Math.exp(-(dy * dy) / (2 * R * R));
+      const age = reduce ? DRAW : now - born;
+      const p = clamp(age / DRAW, 0, 1);
+      const kmax = Math.max(1, Math.round((1 - (1 - p) ** 3) * STEPS));
+      ctx.globalAlpha = reduce ? 1 : clamp(1 - (age - DRAW - HOLD) / FADE, 0, 1);
+      ctx.beginPath();
+      for (let k = 0; k <= kmax; k++) ctx.lineTo(X(k), Y(band[k][2]));
+      for (let k = kmax; k >= 0; k--) ctx.lineTo(X(k), Y(band[k][0]));
+      ctx.fillStyle = 'rgba(108, 59, 255, 0.13)';
+      ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(237, 237, 234, 0.075)';
+      paths.forEach((path) => {
         ctx.beginPath();
-        for (let x = 0; x <= w + 10; x += 10) {
-          const dx = (x - m.x) / (R * 1.6);
-          const fall = Math.exp(-dx * dx);
-          const lens = (dy / R) * 46 * fall * vy;
-          const ring = Math.sin(x * 0.07 - t * 5 + i) * 7 * fall * vy;
-          const drift = Math.sin(x * 0.006 + t * 0.8 + i * 0.5) * 2.2;
-          const y = y0 + lens + ring + drift;
-          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = vy > 0.45 ? `rgba(166, 140, 255, ${0.2 + vy * 0.55})` : 'rgba(237, 237, 234, 0.11)';
+        for (let k = 0; k <= kmax; k++) ctx.lineTo(X(k), Y(path[k]));
         ctx.stroke();
+      });
+      [[0, 'rgba(182, 161, 255, 0.4)', 1], [2, 'rgba(182, 161, 255, 0.4)', 1], [1, 'rgba(182, 161, 255, 0.95)', 1.6]].forEach(([j, c, lw]) => {
+        ctx.beginPath();
+        for (let k = 0; k <= kmax; k++) ctx.lineTo(X(k), Y(band[k][j]));
+        ctx.strokeStyle = c;
+        ctx.lineWidth = lw;
+        ctx.stroke();
+      });
+      ctx.fillStyle = '#b6a1ff';
+      ctx.beginPath();
+      ctx.arc(X(kmax), Y(band[kmax][1]), 3, 0, Math.PI * 2);
+      ctx.fill();
+      if (hx >= 0) {
+        const k = clamp(Math.round((hx / w) * STEPS), 0, kmax);
+        ctx.setLineDash([3, 5]);
+        ctx.strokeStyle = 'rgba(237, 237, 234, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(X(k), 0); ctx.lineTo(X(k), h); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(182, 161, 255, 0.75)';
+        paths.forEach((path) => { ctx.beginPath(); ctx.arc(X(k), Y(path[k]), 1.6, 0, Math.PI * 2); ctx.fill(); });
+        if (readout) readout.textContent = `t = ${(k / STEPS).toFixed(2)} y\nmedian ${pct(band[k][1])}\n5% ${pct(band[k][0])}   95% ${pct(band[k][2])}`;
       }
+      ctx.globalAlpha = 1;
+      if (!reduce && age > DRAW + HOLD + FADE) simulate();
     };
-    const loop = () => {
+    const loop = (now) => {
       if (!visible) { running = false; return; }
-      t += 0.016;
-      draw();
+      draw(now);
       requestAnimationFrame(loop);
     };
     size();
-    resizeFns.push(() => { size(); if (reduce) draw(); });
+    simulate();
+    resizeFns.push(() => { size(); if (reduce) draw(performance.now()); });
     if (reduce) {
-      draw();
+      draw(performance.now());
     } else {
       new IntersectionObserver(([e]) => {
         visible = e.isIntersecting;
         if (visible && !running) { running = true; requestAnimationFrame(loop); }
       }).observe(canvas);
       if (fine) {
-        hero.addEventListener('pointermove', (e) => {
-          const r = canvas.getBoundingClientRect();
-          m.tx = e.clientX - r.left;
-          m.ty = e.clientY - r.top;
-          m.active = true;
-        });
-        hero.addEventListener('pointerleave', () => { m.active = false; });
+        hero.addEventListener('pointermove', (e) => { hx = e.clientX - canvas.getBoundingClientRect().left; });
+        hero.addEventListener('pointerleave', () => { hx = -1; if (readout) readout.textContent = idle; });
       }
     }
   }

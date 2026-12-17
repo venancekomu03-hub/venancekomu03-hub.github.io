@@ -3,12 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Venance Komu · Mathematics, Engineering &amp; Data</title>
-  <meta name="description" content="Venance Komu, mathematics and electrical engineering student at Alfred University with a computer science minor. A C++ order-book liquidity simulator, a PCB component detector with critical-material recovery modeling, gallium supply-chain research, machine learning projects, and an off-grid tiny house.">
+  <title>Venance Komu · Quantitative Modeling, Mathematics &amp; Engineering</title>
+  <meta name="description" content="Venance Komu: mathematics and electrical engineering student at Alfred University (computer science minor, GPA 3.97) who builds quantitative models: Monte Carlo simulation, a C++ limit order book, probabilistic risk analysis and gallium supply-chain research. Open to quantitative trading and research internships.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://venancekomu03-hub.github.io/">
+  <meta property="og:title" content="Venance Komu · Quantitative Modeling, Mathematics &amp; Engineering">
+  <meta property="og:description" content="Math &amp; EE student at Alfred University (CS minor, GPA 3.97). Monte Carlo simulation, a C++ order book, probabilistic risk and gallium research.">
+  <meta property="og:image" content="https://venancekomu03-hub.github.io/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0d0d0f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d0d0f'/><circle cx='16' cy='16' r='7' fill='%236c3bff'/></svg>">
   <script>document.documentElement.classList.add('js')</script>
@@ -42,9 +48,10 @@
       <ol>
         <li style="--i:0"><a href="#about"><span class="mi">01</span><span data-roll>About</span></a></li>
         <li style="--i:1"><a href="#experience"><span class="mi">02</span><span data-roll>Experience</span></a></li>
-        <li style="--i:2"><a href="#projects"><span class="mi">03</span><span data-roll>Projects</span></a></li>
-        <li style="--i:3"><a href="#toolkit"><span class="mi">04</span><span data-roll>Toolkit</span></a></li>
-        <li style="--i:4"><a href="#contact"><span class="mi">05</span><span data-roll>Contact</span></a></li>
+        <li style="--i:2"><a href="#research"><span class="mi">03</span><span data-roll>Research</span></a></li>
+        <li style="--i:3"><a href="#projects"><span class="mi">04</span><span data-roll>Projects</span></a></li>
+        <li style="--i:4"><a href="#toolkit"><span class="mi">05</span><span data-roll>Toolkit</span></a></li>
+        <li style="--i:5"><a href="#contact"><span class="mi">06</span><span data-roll>Contact</span></a></li>
       </ol>
     </nav>
     <div class="menu-foot">
@@ -60,37 +67,48 @@
     <section class="hero" data-theme="dark">
       <canvas class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-top">
-        <span>Mathematics</span>
-        <span>Electrical Engineering</span>
-        <span>Computer Science</span>
+        <span>Mathematics &amp; EE · CS minor</span>
+        <span>Alfred University</span>
+        <span>Quant trading &amp; research</span>
       </div>
+      <p class="hero-readout" aria-hidden="true">Monte Carlo · 64 paths · σ = 20%</p>
       <h1 class="hero-name" aria-label="Venance Komu">
         <span class="line" aria-hidden="true">Venance</span>
         <span class="line" aria-hidden="true">Komu</span>
       </h1>
       <div class="hero-foot">
-        <p class="hero-intro">Mathematics and electrical engineering student with a computer science minor at Alfred University.</p>
-        <p class="status"><span class="pulse"></span>Open to internships &amp; research</p>
+        <p class="hero-intro">Math and electrical engineering student at Alfred University (CS minor, GPA 3.97). I build quantitative models: Monte Carlo simulations, a C++ order book, and probabilistic risk analysis.</p>
+        <p class="status"><span class="pulse"></span>Open to quant trading &amp; research internships</p>
         <a class="scroll-cue" href="#about">Scroll <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
-    <!-- MARQUEE -->
+    <!-- TICKER -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-group">
-          <span>Mathematics</span><svg viewBox="0 0 60 30"><path d="M2 15 C10 -2 20 -2 30 15 S50 32 58 15"/></svg>
-          <span>Electrical Engineering</span><svg viewBox="0 0 60 30"><path d="M2 15 C10 -2 20 -2 30 15 S50 32 58 15"/></svg>
-          <span>Data</span><svg viewBox="0 0 60 30"><path d="M2 15 C10 -2 20 -2 30 15 S50 32 58 15"/></svg>
-          <span>Research</span><svg viewBox="0 0 60 30"><path d="M2 15 C10 -2 20 -2 30 15 S50 32 58 15"/></svg>
-          <span>Machine Learning</span><svg viewBox="0 0 60 30"><path d="M2 15 C10 -2 20 -2 30 15 S50 32 58 15"/></svg>
+          <span class="tick"><b>GPA</b>3.97</span>
+          <span class="tick"><b>SAT Math</b>790/800</span>
+          <span class="tick"><b>MAT Math Competition</b>Top 5</span>
+          <span class="tick"><b>Monte Carlo runs</b>10,000</span>
+          <span class="tick"><b>YOLOv8 mAP@50</b>85.97%</span>
+          <span class="tick"><b>Ga recovery</b>90.46%</span>
+          <span class="tick"><b>Ga purity</b>99.993%</span>
+          <span class="tick"><b>NHC opex</b><em>▼</em>4%</span>
+          <span class="tick"><b>ColorStack budget</b>$20K</span>
+          <span class="tick"><b>Dean's List</b>2025 &amp; 2026</span>
         </div>
         <div class="marquee-group">
-          <span>Mathematics</span><svg viewBox="0 0 60 30"><path d="M2 15 C10 -2 20 -2 30 15 S50 32 58 15"/></svg>
-          <span>Electrical Engineering</span><svg viewBox="0 0 60 30"><path d="M2 15 C10 -2 20 -2 30 15 S50 32 58 15"/></svg>
-          <span>Data</span><svg viewBox="0 0 60 30"><path d="M2 15 C10 -2 20 -2 30 15 S50 32 58 15"/></svg>
-          <span>Research</span><svg viewBox="0 0 60 30"><path d="M2 15 C10 -2 20 -2 30 15 S50 32 58 15"/></svg>
-          <span>Machine Learning</span><svg viewBox="0 0 60 30"><path d="M2 15 C10 -2 20 -2 30 15 S50 32 58 15"/></svg>
+          <span class="tick"><b>GPA</b>3.97</span>
+          <span class="tick"><b>SAT Math</b>790/800</span>
+          <span class="tick"><b>MAT Math Competition</b>Top 5</span>
+          <span class="tick"><b>Monte Carlo runs</b>10,000</span>
+          <span class="tick"><b>YOLOv8 mAP@50</b>85.97%</span>
+          <span class="tick"><b>Ga recovery</b>90.46%</span>
+          <span class="tick"><b>Ga purity</b>99.993%</span>
+          <span class="tick"><b>NHC opex</b><em>▼</em>4%</span>
+          <span class="tick"><b>ColorStack budget</b>$20K</span>
+          <span class="tick"><b>Dean's List</b>2025 &amp; 2026</span>
         </div>
       </div>
     </div>
@@ -98,26 +116,29 @@
     <!-- ABOUT -->
     <section class="section about" id="about" data-theme="light">
       <div class="about-grid">
-        <p class="label">(About)</p>
-        <div>
-          <p class="statement" data-scrub>I study mathematics and electrical engineering, with a minor in computer science, and most of my work so far has been with <em>data</em>: gallium supply chains, company finances at a housing corporation in Tanzania, and liquidity in a simulated order book.</p>
-          <div class="about-cols">
-            <div data-reveal>
-              <p class="label">Now</p>
-              <p>Teaching assistant for Engineering Foundations, continuing my research on secondary sources of gallium at the Inamori School of Engineering, treasurer of ColorStack and the Robotics Club, and working on battery storage for the Tiny House Project.</p>
-            </div>
-            <div data-reveal style="--d:120">
-              <p class="label">Before</p>
-              <p>A financial analyst internship at the National Housing Corporation in Moshi, Tanzania, in summer 2025.</p>
-            </div>
-          </div>
+        <figure class="portrait" data-reveal>
+          <img src="assets/img/afrotech.jpg" srcset="assets/img/afrotech-600.jpg 600w, assets/img/afrotech.jpg 1000w" sizes="(max-width: 760px) 92vw, 30vw" width="1000" height="1250" alt="Venance Komu at the AfroTech conference" loading="lazy" decoding="async">
+          <figcaption><span>At AfroTech</span><span>Venance Komu</span></figcaption>
+        </figure>
+        <div class="about-main">
+          <p class="label">(About)</p>
+          <p class="statement" data-scrub>I study mathematics and electrical engineering, with a minor in computer science, and I like problems where the honest answer is a <em>distribution</em>, not a single number: gallium supply under uncertainty, cash flows at a housing corporation in Tanzania, and liquidity in a simulated order book.</p>
+          <dl class="snap">
+            <div data-reveal><dt>Focus</dt><dd>Quantitative trading &amp; research internships</dd></div>
+            <div data-reveal style="--d:60"><dt>Studying</dt><dd>B.S. Mathematics &amp; Electrical Engineering, Computer Science minor, Alfred University</dd></div>
+            <div data-reveal style="--d:120"><dt>Toolkit</dt><dd>Probability &amp; statistics · Monte Carlo · stochastic modeling · Python · C++ · SQL</dd></div>
+            <div data-reveal style="--d:180"><dt>Now</dt><dd>Teaching assistant for Engineering Foundations, gallium research at the Inamori School of Engineering, treasurer of ColorStack and the Robotics Club, battery storage for the Tiny House Project</dd></div>
+            <div data-reveal style="--d:240"><dt>Before</dt><dd>Financial analyst intern, National Housing Corporation, Moshi, Tanzania (summer 2025)</dd></div>
+            <div data-reveal style="--d:300"><dt>Résumé</dt><dd><a class="snap-link" href="assets/Venance_Komu_Resume.pdf" target="_blank" rel="noopener" data-cursor="PDF">Download PDF ↗</a></dd></div>
+          </dl>
         </div>
       </div>
 
       <dl class="facts">
-        <div data-reveal><dt class="label">GPA</dt><dd class="fig" data-count="3.97" data-decimals="2">3.97</dd><dd class="note">Dean's List 2025–2026</dd></div>
-        <div data-reveal style="--d:100"><dt class="label">Majors</dt><dd class="fig" data-count="2">2</dd><dd class="note">Mathematics + EE, CS minor</dd></div>
-        <div data-reveal style="--d:200"><dt class="label">ML projects</dt><dd class="fig" data-count="6">6</dd><dd class="note">Object detection, vision, NLP, regression, KNN, game AI</dd></div>
+        <div data-reveal><dt class="label">GPA</dt><dd class="fig" data-count="3.97" data-from="3" data-decimals="2">3.97</dd><dd class="note">Out of 4.00 · Dean's List 2025–2026</dd></div>
+        <div data-reveal style="--d:100"><dt class="label">SAT Math</dt><dd class="fig" data-count="790" data-from="700">790</dd><dd class="note">Out of 800</dd></div>
+        <div data-reveal style="--d:200"><dt class="label">MAT Math Competition</dt><dd class="fig">Top 5</dd><dd class="note">Tanzania</dd></div>
+        <div data-reveal style="--d:300"><dt class="label">Monte Carlo runs</dt><dd class="fig" data-count="10000" data-from="9000">10,000</dd><dd class="note">PCB critical-material recovery model</dd></div>
       </dl>
     </section>
 
@@ -232,6 +253,48 @@
       </ol>
     </section>
 
+    <!-- RESEARCH -->
+    <section class="section research" id="research" data-theme="dark">
+      <div class="sec-head">
+        <h2 class="big" data-split>Research</h2>
+        <p class="label">(Summer 2026 · Inamori School of Engineering)</p>
+      </div>
+
+      <div class="rs-grid">
+        <figure class="rs-photo" data-reveal>
+          <img src="assets/img/research-poster.jpg" srcset="assets/img/research-poster-800.jpg 800w, assets/img/research-poster.jpg 1290w" sizes="(max-width: 1080px) 92vw, 56vw" width="1290" height="812" alt="Venance Komu and Dean Gabrielle Gaustad beside the poster Assessment of Secondary Gallium Sources in the US" loading="lazy" decoding="async">
+          <figcaption>Presenting the poster with my mentor, Dean Gabrielle Gaustad of the Inamori School of Engineering.</figcaption>
+        </figure>
+
+        <div class="rs-text" data-reveal style="--d:120">
+          <p class="label">Research poster · Alfred University</p>
+          <h3>Assessment of Secondary Gallium Sources in the US</h3>
+          <p>Gallium goes into 5G hardware, LEDs, power electronics and defense systems, and the U.S. imports most of it. I mapped how it moves through the economy with a Material Flow Analysis, then ran Monte Carlo simulations on the uncertain inputs to see which secondary sources could be recovered at home.</p>
+          <p class="rs-flow" aria-label="Material flow: imports, manufacturing, products in use, end of life, recycling">Imports <i>→</i> Manufacturing <i>→</i> Products in use <i>→</i> End of life <i>→</i> Recycling</p>
+          <dl class="rs-stats">
+            <div><dt>Recovery efficiency</dt><dd>90.46%</dd><dd class="note">Manufacturing-scrap pathway</dd></div>
+            <div><dt>Gallium purity</dt><dd>99.993%</dd><dd class="note">Same pathway</dd></div>
+            <div><dt>U.S. demand</dt><dd>19 t/yr</dd><dd class="note">Covered by the evaluated secondary sources</dd></div>
+          </dl>
+          <p class="rs-lesson"><span class="label">What it taught me</span>The source with the highest gallium concentration was not the best one. Once quantity entered the model, a lower-grade source with far more material came out ahead.</p>
+        </div>
+
+        <figure class="rs-photo" data-reveal>
+          <img src="assets/img/research-team.jpg" srcset="assets/img/research-team-800.jpg 800w, assets/img/research-team.jpg 1290w" sizes="(max-width: 1080px) 92vw, 56vw" width="1290" height="726" alt="Venance Komu with Dean Gabrielle Gaustad and other students at the research presentation" loading="lazy" decoding="async">
+          <figcaption>Research presentation day, with Dean Gaustad.</figcaption>
+        </figure>
+
+        <div class="rs-side" data-reveal style="--d:120">
+          <p class="label">Key findings</p>
+          <ul class="rs-find">
+            <li><b>Manufacturing scrap</b><span>Highest recovery potential</span></li>
+            <li><b>Red mud</b><span>Largest deposit resource</span></li>
+            <li><b>Multiple sources</b><span>Outperform any single source</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- PROJECTS -->
     <section class="projects" id="projects" data-theme="dark">
       <div class="pin">
@@ -239,11 +302,11 @@
           <div class="p-intro">
             <p class="label">(Projects)</p>
             <h2 class="big" data-split>Selected work</h2>
-            <p class="p-hint">Seven things I've built, modeled or prototyped, one of them as a team project.</p>
+            <p class="p-hint">Six things I've built, modeled or prototyped, one of them as a team project.</p>
           </div>
 
           <article class="card">
-            <div class="card-art" data-art="market"></div>
+            <div class="card-art" data-art="slip"></div>
             <p class="card-meta"><span>Quant finance</span><span>Oct 2026</span></p>
             <h3>Market Liquidity &amp; Investment Risk Intelligence Engine</h3>
             <p>Developed an event-driven C++ market simulation engine processing 1M+ order events with sub-millisecond matching latency, implementing limit order book reconstruction, price-time priority, partial fills, and cancellations. Constructed execution-risk models incorporating bid-ask spreads, order-book depth, and order-flow imbalance; backtested 10,000+ executions, achieving a 15% reduction in slippage relative to market-order execution. Engineered an automated market intelligence system in Python to translate liquidity and execution-risk metrics into actionable trading signals for time-constrained investors.</p>
@@ -277,14 +340,6 @@
           </article>
 
           <article class="card">
-            <div class="card-art" data-art="xrf"></div>
-            <p class="card-meta"><span>Research</span><span>2026</span></p>
-            <h3>Gallium Recovery Study</h3>
-            <p>A Material Flow Analysis of gallium across secondary sources, with a Monte Carlo uncertainty analysis and XRF measurement analysis in Python, to see what those sources could add to the U.S. supply chain.</p>
-            <ul class="tags"><li>MFA</li><li>Monte Carlo</li><li>XRF</li><li>Python</li></ul>
-          </article>
-
-          <article class="card">
             <div class="card-art" data-art="knn"></div>
             <p class="card-meta"><span>freeCodeCamp</span><span>Jul – Oct 2026</span></p>
             <h3>Machine Learning with Python</h3>
@@ -312,18 +367,18 @@
       </div>
 
       <div class="tk-grid">
-        <div class="tk" data-reveal><h3 class="label">Languages</h3>
-          <ul><li>Python</li><li>C</li><li>C++</li><li>Java</li><li>JavaScript</li><li>HTML5 / CSS3</li><li>SQL</li><li>PHP</li><li>MATLAB</li></ul></div>
-        <div class="tk" data-reveal style="--d:80"><h3 class="label">Data &amp; ML</h3>
-          <ul><li>NumPy</li><li>pandas</li><li>Matplotlib</li><li>PyTorch</li><li>OpenCV</li><li>YOLOv8 (Ultralytics)</li><li>TensorFlow / Keras</li><li>scikit-learn</li></ul></div>
-        <div class="tk" data-reveal style="--d:160"><h3 class="label">Methods</h3>
-          <ul><li>Material Flow Analysis</li><li>Monte Carlo analysis</li><li>Descriptive statistics</li><li>Forecasting</li></ul></div>
-        <div class="tk" data-reveal><h3 class="label">Web</h3>
-          <ul><li>React</li><li>Laravel</li><li>AngularJS</li><li>Bootstrap</li><li>FastAPI</li><li>Chart.js</li><li>REST APIs</li></ul></div>
-        <div class="tk" data-reveal style="--d:80"><h3 class="label">Data stores &amp; cloud</h3>
-          <ul><li>PostgreSQL</li><li>Azure</li><li>Git / GitHub</li></ul></div>
-        <div class="tk" data-reveal style="--d:160"><h3 class="label">Tools &amp; systems</h3>
-          <ul><li>Excel, Word, PowerPoint, Outlook</li><li>Visual Studio</li><li>Figma</li><li>GitHub Copilot CLI</li><li>Claude Code</li><li>Linux (Ubuntu), Windows, macOS</li></ul></div>
+        <div class="tk" data-reveal><h3 class="label">Quantitative methods</h3>
+          <ul><li>Probability &amp; Statistics</li><li>Monte Carlo Simulation</li><li>Stochastic Modeling</li><li>Numerical Analysis</li><li>Financial Modeling</li><li>Sensitivity Analysis (Sobol)</li><li>Material Flow Analysis</li></ul></div>
+        <div class="tk" data-reveal style="--d:80"><h3 class="label">Languages</h3>
+          <ul><li>Python</li><li>C++</li><li>SQL</li><li>Java</li><li>MATLAB</li><li>C</li><li>JavaScript</li><li>PHP</li><li>HTML5 / CSS3</li></ul></div>
+        <div class="tk" data-reveal style="--d:160"><h3 class="label">Data &amp; ML</h3>
+          <ul><li>NumPy</li><li>pandas</li><li>Matplotlib</li><li>scikit-learn</li><li>PyTorch</li><li>TensorFlow / Keras</li><li>YOLOv8 (Ultralytics)</li><li>OpenCV</li></ul></div>
+        <div class="tk" data-reveal><h3 class="label">Systems &amp; tools</h3>
+          <ul><li>Git / GitHub</li><li>Linux (Ubuntu), macOS, Windows</li><li>CMake</li><li>Excel, Word, PowerPoint</li><li>Claude Code</li><li>GitHub Copilot CLI</li><li>Visual Studio</li><li>Figma</li></ul></div>
+        <div class="tk" data-reveal style="--d:80"><h3 class="label">Web &amp; APIs</h3>
+          <ul><li>Laravel</li><li>REST APIs</li><li>React</li><li>FastAPI</li><li>Chart.js</li><li>Bootstrap</li><li>AngularJS</li></ul></div>
+        <div class="tk" data-reveal style="--d:160"><h3 class="label">Data stores &amp; cloud</h3>
+          <ul><li>PostgreSQL</li><li>Azure</li></ul></div>
       </div>
 
       <div class="edu" data-reveal>
@@ -334,23 +389,24 @@
           <dl class="edu-facts">
             <div><dt>GPA</dt><dd>3.97 / 4.00</dd></div>
             <div><dt>Honors</dt><dd>Dean's List 2025–2026</dd></div>
+            <div><dt>SAT Math</dt><dd>790 / 800</dd></div>
+            <div><dt>Competition</dt><dd>Top 5, MAT Math (Tanzania)</dd></div>
           </dl>
         </div>
         <div class="edu-course">
           <p class="label">Relevant coursework</p>
           <ul>
-            <li>Object-Oriented Programming</li>
-            <li>Data Structures &amp; Algorithms</li>
-            <li>Computer Organization &amp; Architecture</li>
-            <li>Digital Logic</li>
-            <li>Circuit Theory</li>
-            <li>Software Development Lifecycle</li>
-            <li>System Design</li>
-            <li>Discrete Mathematics</li>
+            <li>Probability Theory</li>
+            <li>Mathematical Statistics</li>
             <li>Linear Algebra</li>
-            <li>Probability &amp; Statistics</li>
             <li>Multivariable Calculus</li>
-            <li>Differential Equations</li>
+            <li>Combinatorics</li>
+            <li>Financial Mathematics</li>
+            <li>Data Structures &amp; Algorithms</li>
+            <li>Machine Learning</li>
+            <li>Discrete Mathematics</li>
+            <li>Investments &amp; Managerial Finance</li>
+            <li>MATLAB</li>
           </ul>
         </div>
       </div>
@@ -358,8 +414,12 @@
 
     <!-- CONTACT -->
     <section class="section contact" id="contact" data-theme="dark">
+      <picture class="contact-bg" aria-hidden="true">
+        <source media="(max-width: 760px)" srcset="assets/img/nyc-tall.jpg">
+        <img src="assets/img/nyc-wide.jpg" alt="" width="2000" height="1125" loading="lazy" decoding="async">
+      </picture>
       <p class="label">(Contact)</p>
-      <p class="contact-lead" data-reveal>Have an internship or a research position in mind? I'd like to hear about it.</p>
+      <p class="contact-lead" data-reveal>Have a quant trading or research internship in mind? I'd like to hear about it.</p>
 
       <a class="contact-big" href="mailto:vck1@alfred.edu" data-roll data-cursor="Email">Let's talk</a>
 
@@ -377,7 +437,7 @@
       <footer class="foot">
         <span>© 2026 Venance Komu</span>
         <span>Local time in Alfred, NY: <time data-clock>—</time></span>
-        <span>The violet is gallium's 417 nm spectral line.</span>
+        <span>Photo: the Statue of Liberty, New York Harbor. The violet is gallium's 417 nm spectral line.</span>
         <a href="#top" data-roll>Back to top ↑</a>
       </footer>
     </section>
