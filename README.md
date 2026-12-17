@@ -1,6 +1,6 @@
 # venancekomu03-hub.github.io
 
-Personal website of **Venance Komu**, mathematics and electrical engineering student at Alfred University (economics minor).
+Personal website of **Venance Komu**, mathematics and electrical engineering student at Alfred University (computer science minor).
 
 **Live:** https://venancekomu03-hub.github.io
 
