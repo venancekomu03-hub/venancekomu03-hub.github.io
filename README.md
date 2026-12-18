@@ -1,6 +1,6 @@
 # venancekomu03-hub.github.io
 
-Personal website of **Venance Komu**, mathematics and electrical engineering student at Alfred University (computer science minor), focused on quantitative trading and research.
+Personal website of **Venance Komu**, mathematics and electrical engineering student at Alfred University (computer science minor), who builds quantitative models and software.
 
 **Live:** https://venancekomu03-hub.github.io
 
