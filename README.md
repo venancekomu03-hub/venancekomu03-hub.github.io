@@ -9,7 +9,7 @@ Personal website of **Venance Komu**, mathematics and electrical engineering stu
 ## What's in it
 
 - **Hero** with 64 Monte Carlo price paths (geometric Brownian motion, σ = 20%) drawn on a canvas, with their 5th–95th percentile band and median. Hovering reads off the distribution at that point in time. A variable font whose letters thicken and narrow as the pointer gets close.
-- **Ticker tape** of real figures: GPA, SAT Math, Monte Carlo runs, detection mAP, gallium recovery and purity.
+- **Ticker tape** of real figures: GPA, Monte Carlo runs, detection mAP, gallium recovery and purity.
 - **About** with a photo and a recruiter snapshot: focus, studies, toolkit, now and before, and the résumé.
 - **Experience** as rows that start open (each can be collapsed), with a small animated preview that follows the cursor.
 - **Research**: the gallium poster, photos from the presentation, and its results.
